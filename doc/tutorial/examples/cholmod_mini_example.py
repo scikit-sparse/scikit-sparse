@@ -31,7 +31,7 @@ A = 0.5 * (A + A.conj().T)  # ensure symmetry
 A = A.tocsc()
 
 # compute the Cholesky factorization
-R = cholesky(A)
+R = cholesky(A, order=None)
 Rp, p = cholesky(A, order="amd")
 
 PAPT = A[p][:, p]  # apply the ordering to the matrix
