@@ -53,18 +53,21 @@ Quickstart
 ----------
 
 If :math:`A` is a sparse, symmetric, positive-definite matrix, then the
-following code computes the Cholesky decomposition of :math:`A`:
+following code computes its lower Cholesky factor in the original ordering:
 
 .. code:: python
 
   from sksparse.cholmod import cholesky
-  L = cholesky(A)
+  L = cholesky(A, lower=True, order=None)
 
-or, with a fill-reducing permutation:
+The default ordering returns a factor and a fill-reducing permutation:
 
 .. code:: python
 
-  L, p = cholesky(A, order="default")
+  Lp, p = cholesky(A, lower=True)
+
+The factor ``Lp`` corresponds to ``A[p][:, p]``, the matrix with rows and
+columns reordered by ``p``.
 
 See the :ref:`example <cholesky-example>` below for a demonstration of the
 effect of the fill-reducing permutation.
